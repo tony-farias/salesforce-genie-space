@@ -1,0 +1,867 @@
+{
+  "version": 2,
+  "config": {
+    "sample_questions": [
+      {
+        "id": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+        "question": ["What are my fastest growing accounts by opportunity revenue?"]
+      },
+      {
+        "id": "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6a7",
+        "question": ["Show me open opportunities closing this quarter by stage"]
+      },
+      {
+        "id": "c3d4e5f6a7b8c9d0e1f2a3b4c5d6a7b8",
+        "question": ["Which leads converted to opportunities in the last 90 days?"]
+      },
+      {
+        "id": "d4e5f6a7b8c9d0e1f2a3b4c5d6a7b8c9",
+        "question": ["What is our case resolution rate by priority?"]
+      },
+      {
+        "id": "e5f6a7b8c9d0e1f2a3b4c5d6a7b8c9d0",
+        "question": ["How effective are our campaigns by type and member count?"]
+      }
+    ]
+  },
+  "data_sources": {
+    "tables": [
+      {
+        "identifier": "CATALOG.SCHEMA.account",
+        "description": ["Salesforce Account records representing customers, partners, and organizations. Each Account is owned by a User and can have related Contacts, Opportunities, and Cases."],
+        "column_configs": [
+          {
+            "column_name": "BillingCountry",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["country", "region"]
+          },
+          {
+            "column_name": "BillingState",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["state", "province"]
+          },
+          {
+            "column_name": "Industry",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["sector", "vertical"]
+          },
+          {
+            "column_name": "Name",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["account name", "company name", "customer"]
+          },
+          {
+            "column_name": "Type",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["account type", "customer type"]
+          }
+        ]
+      },
+      {
+        "identifier": "CATALOG.SCHEMA.campaign",
+        "description": ["Salesforce Campaign records — marketing initiatives including email, webinar, conference, and advertising campaigns with associated costs and attribution metrics."],
+        "column_configs": [
+          {
+            "column_name": "Name",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["campaign name"]
+          },
+          {
+            "column_name": "Status",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["campaign status"]
+          },
+          {
+            "column_name": "Type",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["campaign type", "channel"]
+          }
+        ]
+      },
+      {
+        "identifier": "CATALOG.SCHEMA.campaign_member",
+        "description": ["Salesforce CampaignMember records — the link between Campaigns and the Leads or Contacts who are members. Tracks engagement status and response."],
+        "column_configs": [
+          {
+            "column_name": "Status",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["member status", "engagement status"]
+          }
+        ]
+      },
+      {
+        "identifier": "CATALOG.SCHEMA.case",
+        "description": ["Salesforce Case records representing support tickets and service interactions. Each Case is linked to an Account and Contact, owned by a support User."],
+        "column_configs": [
+          {
+            "column_name": "Origin",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["source", "channel"]
+          },
+          {
+            "column_name": "Priority",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["severity", "urgency"]
+          },
+          {
+            "column_name": "Status",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["case status", "ticket status"]
+          },
+          {
+            "column_name": "Type",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["case type", "category"]
+          }
+        ]
+      },
+      {
+        "identifier": "CATALOG.SCHEMA.contact",
+        "description": ["Salesforce Contact records — people associated with Accounts. Contacts can be linked to Opportunities, Cases, and Campaigns via CampaignMember."],
+        "column_configs": [
+          {
+            "column_name": "Department",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["dept", "team"]
+          },
+          {
+            "column_name": "LeadSource",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["source", "lead source", "acquisition channel"]
+          },
+          {
+            "column_name": "Title",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["job title", "role"]
+          }
+        ]
+      },
+      {
+        "identifier": "CATALOG.SCHEMA.event",
+        "description": ["Salesforce Event records — meetings, calls, and calendar activities tied to Contacts, Leads, Accounts, and Opportunities."],
+        "column_configs": []
+      },
+      {
+        "identifier": "CATALOG.SCHEMA.lead",
+        "description": ["Salesforce Lead records — pre-qualified prospects. Leads can be converted into Accounts, Contacts, and Opportunities. Linked to Campaigns via CampaignMember."],
+        "column_configs": [
+          {
+            "column_name": "Industry",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["sector", "vertical"]
+          },
+          {
+            "column_name": "LeadSource",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["source", "acquisition channel"]
+          },
+          {
+            "column_name": "Status",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["lead status"]
+          }
+        ]
+      },
+      {
+        "identifier": "CATALOG.SCHEMA.opportunity",
+        "description": ["Salesforce Opportunity records representing deals in the sales pipeline. Each Opportunity belongs to an Account, is owned by a User, and progresses through stages toward close."],
+        "column_configs": [
+          {
+            "column_name": "ForecastCategory",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["forecast", "forecast bucket"]
+          },
+          {
+            "column_name": "LeadSource",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["source", "acquisition channel"]
+          },
+          {
+            "column_name": "StageName",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["stage", "pipeline stage", "deal stage"]
+          },
+          {
+            "column_name": "Type",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["deal type", "opportunity type"]
+          }
+        ]
+      },
+      {
+        "identifier": "CATALOG.SCHEMA.task",
+        "description": ["Salesforce Task records — to-dos, follow-ups, and action items tied to Contacts, Leads, Accounts, and Opportunities."],
+        "column_configs": [
+          {
+            "column_name": "Priority",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["urgency"]
+          },
+          {
+            "column_name": "Status",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["task status"]
+          }
+        ]
+      },
+      {
+        "identifier": "CATALOG.SCHEMA.user",
+        "description": ["Salesforce User records — the people who own Accounts, Opportunities, Cases, Leads, and other records. Used for attribution, team performance, and ownership analysis."],
+        "column_configs": [
+          {
+            "column_name": "Department",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["dept", "team"]
+          },
+          {
+            "column_name": "Name",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["rep name", "owner name", "user name"]
+          },
+          {
+            "column_name": "Title",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true,
+            "synonyms": ["job title", "role"]
+          }
+        ]
+      }
+    ]
+  },
+  "instructions": {
+    "text_instructions": [
+      {
+        "id": "f6a7b8c9d0e1f2a3b4c5d6a7b8c9d0e1",
+        "content": [
+          "Revenue is the Amount field on Opportunity records.\n",
+          "Pipeline = sum of Amount for Opportunities where IsClosed = false.\n",
+          "Win Rate = COUNT of Opportunities where IsWon = true / COUNT of Opportunities where IsClosed = true.\n",
+          "Average Deal Size = AVG of Amount for Opportunities where IsWon = true.\n",
+          "Lead Conversion Rate = COUNT of Leads where IsConverted = true / total COUNT of Leads.\n",
+          "Case Resolution Time = difference between ClosedDate and CreatedDate for Cases where IsClosed = true.\n",
+          "Campaign ROI = (AmountWonOpportunities - ActualCost) / ActualCost for Campaign records.\n",
+          "Active Account = an Account with at least one Opportunity where IsClosed = false, or at least one Case where IsClosed = false.\n",
+          "Fastest growing accounts are those with the highest year-over-year increase in total Opportunity Amount.\n",
+          "When asked about 'this quarter', use DATE_TRUNC('quarter', CURRENT_DATE()) to determine the current quarter boundaries.\n",
+          "When asked about 'reps' or 'sales reps', join to the User table via OwnerId.\n",
+          "IsDeleted = true records should be excluded from all queries unless explicitly asked about deleted records.\n"
+        ]
+      }
+    ],
+    "example_question_sqls": [
+      {
+        "id": "01a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6",
+        "question": ["What are my fastest growing accounts by opportunity revenue?"],
+        "sql": [
+          "WITH yearly AS (\n",
+          "  SELECT\n",
+          "    account.Name AS account_name,\n",
+          "    YEAR(opportunity.CloseDate) AS close_year,\n",
+          "    SUM(opportunity.Amount) AS total_revenue\n",
+          "  FROM CATALOG.SCHEMA.opportunity\n",
+          "  JOIN CATALOG.SCHEMA.account ON opportunity.AccountId = account.Id\n",
+          "  WHERE opportunity.IsWon = true\n",
+          "    AND opportunity.IsDeleted = false\n",
+          "  GROUP BY account.Name, YEAR(opportunity.CloseDate)\n",
+          "),\n",
+          "growth AS (\n",
+          "  SELECT\n",
+          "    account_name,\n",
+          "    total_revenue AS current_revenue,\n",
+          "    LAG(total_revenue) OVER (PARTITION BY account_name ORDER BY close_year) AS prev_revenue\n",
+          "  FROM yearly\n",
+          ")\n",
+          "SELECT\n",
+          "  account_name,\n",
+          "  current_revenue,\n",
+          "  prev_revenue,\n",
+          "  ROUND((current_revenue - prev_revenue) / NULLIF(prev_revenue, 0) * 100, 1) AS growth_pct\n",
+          "FROM growth\n",
+          "WHERE prev_revenue IS NOT NULL\n",
+          "ORDER BY growth_pct DESC\n",
+          "LIMIT 20"
+        ],
+        "usage_guidance": ["Use this pattern for year-over-year growth analysis across accounts"],
+        "parameters": []
+      },
+      {
+        "id": "02b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7",
+        "question": ["Show me open opportunities closing this quarter by stage"],
+        "sql": [
+          "SELECT\n",
+          "  opportunity.StageName,\n",
+          "  COUNT(*) AS opp_count,\n",
+          "  SUM(opportunity.Amount) AS total_amount,\n",
+          "  AVG(opportunity.Amount) AS avg_amount\n",
+          "FROM CATALOG.SCHEMA.opportunity\n",
+          "WHERE opportunity.IsClosed = false\n",
+          "  AND opportunity.IsDeleted = false\n",
+          "  AND opportunity.CloseDate >= DATE_TRUNC('quarter', CURRENT_DATE())\n",
+          "  AND opportunity.CloseDate < DATE_ADD(DATE_TRUNC('quarter', CURRENT_DATE()), 90)\n",
+          "GROUP BY opportunity.StageName\n",
+          "ORDER BY total_amount DESC"
+        ],
+        "usage_guidance": ["Use this pattern for pipeline analysis filtered by time period and grouped by stage"],
+        "parameters": []
+      },
+      {
+        "id": "03c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8",
+        "question": ["Which leads converted to opportunities in the last 90 days?"],
+        "sql": [
+          "SELECT\n",
+          "  lead.FirstName,\n",
+          "  lead.LastName,\n",
+          "  lead.Company,\n",
+          "  lead.LeadSource,\n",
+          "  lead.ConvertedDate,\n",
+          "  opportunity.Name AS opportunity_name,\n",
+          "  opportunity.Amount,\n",
+          "  opportunity.StageName\n",
+          "FROM CATALOG.SCHEMA.lead\n",
+          "JOIN CATALOG.SCHEMA.opportunity ON lead.ConvertedOpportunityId = opportunity.Id\n",
+          "WHERE lead.IsConverted = true\n",
+          "  AND lead.IsDeleted = false\n",
+          "  AND lead.ConvertedDate >= DATE_SUB(CURRENT_DATE(), 90)\n",
+          "ORDER BY lead.ConvertedDate DESC"
+        ],
+        "usage_guidance": ["Use this pattern for lead-to-opportunity conversion analysis"],
+        "parameters": []
+      },
+      {
+        "id": "04d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9",
+        "question": ["What is our case resolution rate by priority?"],
+        "sql": [
+          "SELECT\n",
+          "  case_tbl.Priority,\n",
+          "  COUNT(*) AS total_cases,\n",
+          "  SUM(CASE WHEN case_tbl.IsClosed = true THEN 1 ELSE 0 END) AS resolved_cases,\n",
+          "  ROUND(SUM(CASE WHEN case_tbl.IsClosed = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 1) AS resolution_rate_pct,\n",
+          "  AVG(CASE WHEN case_tbl.IsClosed = true THEN DATEDIFF(case_tbl.ClosedDate, case_tbl.CreatedDate) END) AS avg_days_to_resolve\n",
+          "FROM CATALOG.SCHEMA.case AS case_tbl\n",
+          "WHERE case_tbl.IsDeleted = false\n",
+          "GROUP BY case_tbl.Priority\n",
+          "ORDER BY resolution_rate_pct DESC"
+        ],
+        "usage_guidance": ["Use this pattern for case/support metrics broken down by categorical dimensions"],
+        "parameters": []
+      },
+      {
+        "id": "05e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0",
+        "question": ["How effective are our campaigns by type and member count?"],
+        "sql": [
+          "SELECT\n",
+          "  campaign.Type,\n",
+          "  COUNT(DISTINCT campaign.Id) AS campaign_count,\n",
+          "  SUM(campaign.NumberOfLeads) AS total_leads,\n",
+          "  SUM(campaign.NumberOfConvertedLeads) AS converted_leads,\n",
+          "  SUM(campaign.NumberOfWonOpportunities) AS won_opps,\n",
+          "  SUM(campaign.AmountWonOpportunities) AS revenue_attributed,\n",
+          "  SUM(campaign.ActualCost) AS total_cost,\n",
+          "  ROUND(SUM(campaign.AmountWonOpportunities) / NULLIF(SUM(campaign.ActualCost), 0), 2) AS roi\n",
+          "FROM CATALOG.SCHEMA.campaign\n",
+          "WHERE campaign.IsDeleted = false\n",
+          "GROUP BY campaign.Type\n",
+          "ORDER BY revenue_attributed DESC"
+        ],
+        "usage_guidance": ["Use this pattern for campaign effectiveness and marketing ROI analysis"],
+        "parameters": []
+      }
+    ],
+    "sql_snippets": {
+      "measures": [
+        {
+          "id": "10a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5",
+          "alias": "total_pipeline",
+          "sql": ["SUM(opportunity.Amount)"],
+          "description": "Total dollar value of all opportunities",
+          "filters": []
+        },
+        {
+          "id": "11b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+          "alias": "open_pipeline",
+          "sql": ["SUM(CASE WHEN opportunity.IsClosed = false THEN opportunity.Amount ELSE 0 END)"],
+          "description": "Total dollar value of open (unclosed) opportunities",
+          "filters": []
+        },
+        {
+          "id": "12c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7",
+          "alias": "won_revenue",
+          "sql": ["SUM(CASE WHEN opportunity.IsWon = true THEN opportunity.Amount ELSE 0 END)"],
+          "description": "Total revenue from closed-won opportunities",
+          "filters": []
+        },
+        {
+          "id": "13d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8",
+          "alias": "win_rate",
+          "sql": ["ROUND(SUM(CASE WHEN opportunity.IsWon = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(SUM(CASE WHEN opportunity.IsClosed = true THEN 1 ELSE 0 END), 0), 1)"],
+          "description": "Win rate percentage (won / total closed)",
+          "filters": []
+        },
+        {
+          "id": "14e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9",
+          "alias": "avg_deal_size",
+          "sql": ["AVG(CASE WHEN opportunity.IsWon = true THEN opportunity.Amount END)"],
+          "description": "Average deal size for closed-won opportunities",
+          "filters": []
+        },
+        {
+          "id": "15f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0",
+          "alias": "lead_conversion_rate",
+          "sql": ["ROUND(SUM(CASE WHEN lead.IsConverted = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 1)"],
+          "description": "Percentage of leads that converted to opportunities",
+          "filters": []
+        },
+        {
+          "id": "16a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1",
+          "alias": "avg_resolution_days",
+          "sql": ["AVG(DATEDIFF(case_tbl.ClosedDate, case_tbl.CreatedDate))"],
+          "description": "Average number of days to resolve a case",
+          "filters": []
+        },
+        {
+          "id": "17b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2",
+          "alias": "campaign_roi",
+          "sql": ["ROUND((SUM(campaign.AmountWonOpportunities) - SUM(campaign.ActualCost)) / NULLIF(SUM(campaign.ActualCost), 0), 2)"],
+          "description": "Campaign return on investment",
+          "filters": []
+        }
+      ],
+      "filters": [
+        {
+          "id": "20a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5",
+          "display_name": "open pipeline",
+          "sql": ["opportunity.IsClosed = false"],
+          "description": "Opportunities that are still open"
+        },
+        {
+          "id": "21b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+          "display_name": "closed won",
+          "sql": ["opportunity.IsWon = true"],
+          "description": "Opportunities that were won"
+        },
+        {
+          "id": "22c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7",
+          "display_name": "closed lost",
+          "sql": ["opportunity.IsClosed = true AND opportunity.IsWon = false"],
+          "description": "Opportunities that were lost"
+        },
+        {
+          "id": "23d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8",
+          "display_name": "high priority cases",
+          "sql": ["case_tbl.Priority IN ('High', 'Critical')"],
+          "description": "Cases with High or Critical priority"
+        },
+        {
+          "id": "24e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9",
+          "display_name": "converted leads",
+          "sql": ["lead.IsConverted = true"],
+          "description": "Leads that have been converted"
+        },
+        {
+          "id": "25f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0",
+          "display_name": "active campaigns",
+          "sql": ["campaign.IsActive = true"],
+          "description": "Campaigns that are currently active"
+        },
+        {
+          "id": "26a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1",
+          "display_name": "not deleted",
+          "sql": ["opportunity.IsDeleted = false"],
+          "description": "Exclude soft-deleted records"
+        }
+      ],
+      "expressions": [
+        {
+          "id": "30a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5",
+          "alias": "close_quarter",
+          "sql": ["DATE_TRUNC('quarter', opportunity.CloseDate)"],
+          "description": "Quarter in which the opportunity is expected to close"
+        },
+        {
+          "id": "31b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+          "alias": "close_month",
+          "sql": ["DATE_TRUNC('month', opportunity.CloseDate)"],
+          "description": "Month in which the opportunity is expected to close"
+        },
+        {
+          "id": "32c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7",
+          "alias": "close_year",
+          "sql": ["YEAR(opportunity.CloseDate)"],
+          "description": "Year in which the opportunity is expected to close"
+        },
+        {
+          "id": "33d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8",
+          "alias": "deal_size_band",
+          "sql": ["CASE WHEN opportunity.Amount < 10000 THEN 'Small (<10K)' WHEN opportunity.Amount < 50000 THEN 'Mid (10K-50K)' WHEN opportunity.Amount < 200000 THEN 'Large (50K-200K)' ELSE 'Enterprise (200K+)' END"],
+          "description": "Deal size categorization band"
+        },
+        {
+          "id": "34e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9",
+          "alias": "lead_created_month",
+          "sql": ["DATE_TRUNC('month', lead.CreatedDate)"],
+          "description": "Month in which the lead was created"
+        },
+        {
+          "id": "35f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0",
+          "alias": "case_age_days",
+          "sql": ["DATEDIFF(CURRENT_DATE(), case_tbl.CreatedDate)"],
+          "description": "Number of days since the case was opened"
+        }
+      ]
+    },
+    "join_specs": [
+      {
+        "id": "40a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5",
+        "left": {
+          "identifier": "CATALOG.SCHEMA.opportunity",
+          "alias": "opportunity"
+        },
+        "right": {
+          "identifier": "CATALOG.SCHEMA.account",
+          "alias": "account"
+        },
+        "sql": [
+          "`opportunity`.`AccountId` = `account`.`Id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ],
+        "instruction": ["Join opportunities to their parent account for account-level pipeline and revenue analysis"]
+      },
+      {
+        "id": "41b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+        "left": {
+          "identifier": "CATALOG.SCHEMA.opportunity",
+          "alias": "opportunity"
+        },
+        "right": {
+          "identifier": "CATALOG.SCHEMA.user",
+          "alias": "user"
+        },
+        "sql": [
+          "`opportunity`.`OwnerId` = `user`.`Id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ],
+        "instruction": ["Join opportunities to their owner (sales rep) for rep performance and attribution"]
+      },
+      {
+        "id": "42c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7",
+        "left": {
+          "identifier": "CATALOG.SCHEMA.contact",
+          "alias": "contact"
+        },
+        "right": {
+          "identifier": "CATALOG.SCHEMA.account",
+          "alias": "account"
+        },
+        "sql": [
+          "`contact`.`AccountId` = `account`.`Id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ],
+        "instruction": ["Join contacts to their parent account"]
+      },
+      {
+        "id": "43d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8",
+        "left": {
+          "identifier": "CATALOG.SCHEMA.lead",
+          "alias": "lead"
+        },
+        "right": {
+          "identifier": "CATALOG.SCHEMA.user",
+          "alias": "user"
+        },
+        "sql": [
+          "`lead`.`OwnerId` = `user`.`Id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ],
+        "instruction": ["Join leads to their owner for lead assignment and rep performance analysis"]
+      },
+      {
+        "id": "44e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9",
+        "left": {
+          "identifier": "CATALOG.SCHEMA.case",
+          "alias": "case_tbl"
+        },
+        "right": {
+          "identifier": "CATALOG.SCHEMA.account",
+          "alias": "account"
+        },
+        "sql": [
+          "`case_tbl`.`AccountId` = `account`.`Id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ],
+        "instruction": ["Join cases to their parent account for account-level support analysis"]
+      },
+      {
+        "id": "45f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0",
+        "left": {
+          "identifier": "CATALOG.SCHEMA.case",
+          "alias": "case_tbl"
+        },
+        "right": {
+          "identifier": "CATALOG.SCHEMA.contact",
+          "alias": "contact"
+        },
+        "sql": [
+          "`case_tbl`.`ContactId` = `contact`.`Id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ],
+        "instruction": ["Join cases to the contact who raised them"]
+      },
+      {
+        "id": "46a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1",
+        "left": {
+          "identifier": "CATALOG.SCHEMA.case",
+          "alias": "case_tbl"
+        },
+        "right": {
+          "identifier": "CATALOG.SCHEMA.user",
+          "alias": "user"
+        },
+        "sql": [
+          "`case_tbl`.`OwnerId` = `user`.`Id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ],
+        "instruction": ["Join cases to the support agent who owns them"]
+      },
+      {
+        "id": "47b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2",
+        "left": {
+          "identifier": "CATALOG.SCHEMA.task",
+          "alias": "task"
+        },
+        "right": {
+          "identifier": "CATALOG.SCHEMA.user",
+          "alias": "user"
+        },
+        "sql": [
+          "`task`.`OwnerId` = `user`.`Id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ],
+        "instruction": ["Join tasks to the user they are assigned to"]
+      },
+      {
+        "id": "48c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3",
+        "left": {
+          "identifier": "CATALOG.SCHEMA.event",
+          "alias": "event"
+        },
+        "right": {
+          "identifier": "CATALOG.SCHEMA.user",
+          "alias": "user"
+        },
+        "sql": [
+          "`event`.`OwnerId` = `user`.`Id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ],
+        "instruction": ["Join events to the user who organized them"]
+      },
+      {
+        "id": "49d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4",
+        "left": {
+          "identifier": "CATALOG.SCHEMA.account",
+          "alias": "account"
+        },
+        "right": {
+          "identifier": "CATALOG.SCHEMA.user",
+          "alias": "user"
+        },
+        "sql": [
+          "`account`.`OwnerId` = `user`.`Id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ],
+        "instruction": ["Join accounts to their owner for account assignment analysis"]
+      },
+      {
+        "id": "50e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5",
+        "left": {
+          "identifier": "CATALOG.SCHEMA.campaign_member",
+          "alias": "campaign_member"
+        },
+        "right": {
+          "identifier": "CATALOG.SCHEMA.campaign",
+          "alias": "campaign"
+        },
+        "sql": [
+          "`campaign_member`.`CampaignId` = `campaign`.`Id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ],
+        "instruction": ["Join campaign members to their campaign for campaign engagement analysis"]
+      },
+      {
+        "id": "51f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6",
+        "left": {
+          "identifier": "CATALOG.SCHEMA.campaign_member",
+          "alias": "campaign_member"
+        },
+        "right": {
+          "identifier": "CATALOG.SCHEMA.contact",
+          "alias": "contact"
+        },
+        "sql": [
+          "`campaign_member`.`ContactId` = `contact`.`Id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ],
+        "instruction": ["Join campaign members to their contact record"]
+      },
+      {
+        "id": "52a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7",
+        "left": {
+          "identifier": "CATALOG.SCHEMA.campaign_member",
+          "alias": "campaign_member"
+        },
+        "right": {
+          "identifier": "CATALOG.SCHEMA.lead",
+          "alias": "lead"
+        },
+        "sql": [
+          "`campaign_member`.`LeadId` = `lead`.`Id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ],
+        "instruction": ["Join campaign members to their lead record"]
+      },
+      {
+        "id": "53b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8",
+        "left": {
+          "identifier": "CATALOG.SCHEMA.campaign",
+          "alias": "campaign"
+        },
+        "right": {
+          "identifier": "CATALOG.SCHEMA.user",
+          "alias": "user"
+        },
+        "sql": [
+          "`campaign`.`OwnerId` = `user`.`Id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ],
+        "instruction": ["Join campaigns to their owner"]
+      },
+      {
+        "id": "54c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9",
+        "left": {
+          "identifier": "CATALOG.SCHEMA.lead",
+          "alias": "lead"
+        },
+        "right": {
+          "identifier": "CATALOG.SCHEMA.opportunity",
+          "alias": "opportunity"
+        },
+        "sql": [
+          "`lead`.`ConvertedOpportunityId` = `opportunity`.`Id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_ONE_TO_ONE--"
+        ],
+        "instruction": ["Join converted leads to the opportunity they created — for lead-to-opportunity conversion analysis"]
+      }
+    ],
+    "sql_functions": []
+  },
+  "benchmarks": {
+    "questions": [
+      {
+        "id": "60a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5",
+        "question": ["What are my fastest growing accounts by opportunity revenue?"],
+        "answer": [{"format": "SQL", "content": ["WITH yearly AS (\n", "  SELECT account.Name AS account_name, YEAR(opportunity.CloseDate) AS close_year, SUM(opportunity.Amount) AS total_revenue\n", "  FROM CATALOG.SCHEMA.opportunity\n", "  JOIN CATALOG.SCHEMA.account ON opportunity.AccountId = account.Id\n", "  WHERE opportunity.IsWon = true AND opportunity.IsDeleted = false\n", "  GROUP BY account.Name, YEAR(opportunity.CloseDate)\n", "),\n", "growth AS (\n", "  SELECT account_name, total_revenue AS current_revenue, LAG(total_revenue) OVER (PARTITION BY account_name ORDER BY close_year) AS prev_revenue\n", "  FROM yearly\n", ")\n", "SELECT account_name, current_revenue, prev_revenue, ROUND((current_revenue - prev_revenue) / NULLIF(prev_revenue, 0) * 100, 1) AS growth_pct\n", "FROM growth WHERE prev_revenue IS NOT NULL\n", "ORDER BY growth_pct DESC LIMIT 20"]}]
+      },
+      {
+        "id": "61b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+        "question": ["Which accounts are growing the fastest?"],
+        "answer": [{"format": "SQL", "content": ["WITH yearly AS (\n", "  SELECT account.Name AS account_name, YEAR(opportunity.CloseDate) AS close_year, SUM(opportunity.Amount) AS total_revenue\n", "  FROM CATALOG.SCHEMA.opportunity\n", "  JOIN CATALOG.SCHEMA.account ON opportunity.AccountId = account.Id\n", "  WHERE opportunity.IsWon = true AND opportunity.IsDeleted = false\n", "  GROUP BY account.Name, YEAR(opportunity.CloseDate)\n", "),\n", "growth AS (\n", "  SELECT account_name, total_revenue AS current_revenue, LAG(total_revenue) OVER (PARTITION BY account_name ORDER BY close_year) AS prev_revenue\n", "  FROM yearly\n", ")\n", "SELECT account_name, current_revenue, prev_revenue, ROUND((current_revenue - prev_revenue) / NULLIF(prev_revenue, 0) * 100, 1) AS growth_pct\n", "FROM growth WHERE prev_revenue IS NOT NULL\n", "ORDER BY growth_pct DESC LIMIT 20"]}]
+      },
+      {
+        "id": "62c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7",
+        "question": ["Show top accounts by revenue growth"],
+        "answer": [{"format": "SQL", "content": ["WITH yearly AS (\n", "  SELECT account.Name AS account_name, YEAR(opportunity.CloseDate) AS close_year, SUM(opportunity.Amount) AS total_revenue\n", "  FROM CATALOG.SCHEMA.opportunity\n", "  JOIN CATALOG.SCHEMA.account ON opportunity.AccountId = account.Id\n", "  WHERE opportunity.IsWon = true AND opportunity.IsDeleted = false\n", "  GROUP BY account.Name, YEAR(opportunity.CloseDate)\n", "),\n", "growth AS (\n", "  SELECT account_name, total_revenue AS current_revenue, LAG(total_revenue) OVER (PARTITION BY account_name ORDER BY close_year) AS prev_revenue\n", "  FROM yearly\n", ")\n", "SELECT account_name, current_revenue, prev_revenue, ROUND((current_revenue - prev_revenue) / NULLIF(prev_revenue, 0) * 100, 1) AS growth_pct\n", "FROM growth WHERE prev_revenue IS NOT NULL\n", "ORDER BY growth_pct DESC LIMIT 20"]}]
+      },
+      {
+        "id": "63d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8",
+        "question": ["Show me open opportunities closing this quarter by stage"],
+        "answer": [{"format": "SQL", "content": ["SELECT opportunity.StageName, COUNT(*) AS opp_count, SUM(opportunity.Amount) AS total_amount\n", "FROM CATALOG.SCHEMA.opportunity\n", "WHERE opportunity.IsClosed = false AND opportunity.IsDeleted = false\n", "  AND opportunity.CloseDate >= DATE_TRUNC('quarter', CURRENT_DATE())\n", "  AND opportunity.CloseDate < DATE_ADD(DATE_TRUNC('quarter', CURRENT_DATE()), 90)\n", "GROUP BY opportunity.StageName ORDER BY total_amount DESC"]}]
+      },
+      {
+        "id": "64e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9",
+        "question": ["What deals are closing this quarter?"],
+        "answer": [{"format": "SQL", "content": ["SELECT opportunity.StageName, COUNT(*) AS opp_count, SUM(opportunity.Amount) AS total_amount\n", "FROM CATALOG.SCHEMA.opportunity\n", "WHERE opportunity.IsClosed = false AND opportunity.IsDeleted = false\n", "  AND opportunity.CloseDate >= DATE_TRUNC('quarter', CURRENT_DATE())\n", "  AND opportunity.CloseDate < DATE_ADD(DATE_TRUNC('quarter', CURRENT_DATE()), 90)\n", "GROUP BY opportunity.StageName ORDER BY total_amount DESC"]}]
+      },
+      {
+        "id": "65f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0",
+        "question": ["What is our win rate?"],
+        "answer": [{"format": "SQL", "content": ["SELECT\n", "  ROUND(SUM(CASE WHEN opportunity.IsWon = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(SUM(CASE WHEN opportunity.IsClosed = true THEN 1 ELSE 0 END), 0), 1) AS win_rate_pct,\n", "  SUM(CASE WHEN opportunity.IsWon = true THEN 1 ELSE 0 END) AS won,\n", "  SUM(CASE WHEN opportunity.IsClosed = true AND opportunity.IsWon = false THEN 1 ELSE 0 END) AS lost\n", "FROM CATALOG.SCHEMA.opportunity\n", "WHERE opportunity.IsDeleted = false"]}]
+      },
+      {
+        "id": "66a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1",
+        "question": ["What is our overall win rate for opportunities?"],
+        "answer": [{"format": "SQL", "content": ["SELECT\n", "  ROUND(SUM(CASE WHEN opportunity.IsWon = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(SUM(CASE WHEN opportunity.IsClosed = true THEN 1 ELSE 0 END), 0), 1) AS win_rate_pct,\n", "  SUM(CASE WHEN opportunity.IsWon = true THEN 1 ELSE 0 END) AS won,\n", "  SUM(CASE WHEN opportunity.IsClosed = true AND opportunity.IsWon = false THEN 1 ELSE 0 END) AS lost\n", "FROM CATALOG.SCHEMA.opportunity\n", "WHERE opportunity.IsDeleted = false"]}]
+      },
+      {
+        "id": "67b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2",
+        "question": ["Which leads converted to opportunities in the last 90 days?"],
+        "answer": [{"format": "SQL", "content": ["SELECT lead.FirstName, lead.LastName, lead.Company, lead.LeadSource, lead.ConvertedDate, opportunity.Name, opportunity.Amount\n", "FROM CATALOG.SCHEMA.lead\n", "JOIN CATALOG.SCHEMA.opportunity ON lead.ConvertedOpportunityId = opportunity.Id\n", "WHERE lead.IsConverted = true AND lead.IsDeleted = false AND lead.ConvertedDate >= DATE_SUB(CURRENT_DATE(), 90)\n", "ORDER BY lead.ConvertedDate DESC"]}]
+      },
+      {
+        "id": "68c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3",
+        "question": ["What is our case resolution rate by priority?"],
+        "answer": [{"format": "SQL", "content": ["SELECT case_tbl.Priority, COUNT(*) AS total_cases,\n", "  SUM(CASE WHEN case_tbl.IsClosed = true THEN 1 ELSE 0 END) AS resolved,\n", "  ROUND(SUM(CASE WHEN case_tbl.IsClosed = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 1) AS resolution_rate_pct\n", "FROM CATALOG.SCHEMA.case AS case_tbl\n", "WHERE case_tbl.IsDeleted = false\n", "GROUP BY case_tbl.Priority ORDER BY resolution_rate_pct DESC"]}]
+      },
+      {
+        "id": "69d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4",
+        "question": ["How many open high priority cases do we have?"],
+        "answer": [{"format": "SQL", "content": ["SELECT COUNT(*) AS open_high_priority_cases\n", "FROM CATALOG.SCHEMA.case AS case_tbl\n", "WHERE case_tbl.IsClosed = false AND case_tbl.IsDeleted = false AND case_tbl.Priority IN ('High', 'Critical')"]}]
+      },
+      {
+        "id": "70e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5",
+        "question": ["How effective are our campaigns by type?"],
+        "answer": [{"format": "SQL", "content": ["SELECT campaign.Type, COUNT(DISTINCT campaign.Id) AS campaigns, SUM(campaign.NumberOfLeads) AS leads,\n", "  SUM(campaign.NumberOfWonOpportunities) AS won_opps, SUM(campaign.AmountWonOpportunities) AS revenue\n", "FROM CATALOG.SCHEMA.campaign\n", "WHERE campaign.IsDeleted = false\n", "GROUP BY campaign.Type ORDER BY revenue DESC"]}]
+      },
+      {
+        "id": "71f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6",
+        "question": ["Who are our top sales reps by revenue?"],
+        "answer": [{"format": "SQL", "content": ["SELECT user.Name AS rep_name, COUNT(*) AS deals_won, SUM(opportunity.Amount) AS total_revenue\n", "FROM CATALOG.SCHEMA.opportunity\n", "JOIN CATALOG.SCHEMA.user ON opportunity.OwnerId = user.Id\n", "WHERE opportunity.IsWon = true AND opportunity.IsDeleted = false\n", "GROUP BY user.Name ORDER BY total_revenue DESC LIMIT 20"]}]
+      },
+      {
+        "id": "72a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7",
+        "question": ["Show me pipeline by forecast category"],
+        "answer": [{"format": "SQL", "content": ["SELECT opportunity.ForecastCategory, COUNT(*) AS opp_count, SUM(opportunity.Amount) AS total_amount\n", "FROM CATALOG.SCHEMA.opportunity\n", "WHERE opportunity.IsClosed = false AND opportunity.IsDeleted = false\n", "GROUP BY opportunity.ForecastCategory ORDER BY total_amount DESC"]}]
+      },
+      {
+        "id": "73b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8",
+        "question": ["What is the average deal size by stage?"],
+        "answer": [{"format": "SQL", "content": ["SELECT opportunity.StageName, COUNT(*) AS opp_count, AVG(opportunity.Amount) AS avg_deal_size\n", "FROM CATALOG.SCHEMA.opportunity\n", "WHERE opportunity.IsDeleted = false\n", "GROUP BY opportunity.StageName ORDER BY avg_deal_size DESC"]}]
+      },
+      {
+        "id": "74c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9",
+        "question": ["How many tasks are overdue?"],
+        "answer": [{"format": "SQL", "content": ["SELECT COUNT(*) AS overdue_tasks\n", "FROM CATALOG.SCHEMA.task\n", "WHERE task.IsClosed = false AND task.IsDeleted = false AND task.ActivityDate < CURRENT_DATE()"]}]
+      },
+      {
+        "id": "75d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0",
+        "question": ["Which accounts have the most open cases?"],
+        "answer": [{"format": "SQL", "content": ["SELECT account.Name, COUNT(*) AS open_cases\n", "FROM CATALOG.SCHEMA.case AS case_tbl\n", "JOIN CATALOG.SCHEMA.account ON case_tbl.AccountId = account.Id\n", "WHERE case_tbl.IsClosed = false AND case_tbl.IsDeleted = false\n", "GROUP BY account.Name ORDER BY open_cases DESC LIMIT 20"]}]
+      }
+    ]
+  }
+}

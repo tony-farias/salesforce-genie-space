@@ -1,0 +1,10 @@
+{
+  "name": "salesforce-genie-space",
+  "description": "Creates a Databricks Genie Space for Salesforce data ingested via Lakeflow Connect, pre-configured with the top 10 Salesforce objects, joins, sample questions, and benchmarks.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Tony Farias",
+    "email": "antonio.farias@databricks.com"
+  },
+  "skills": "./skills/"
+}
