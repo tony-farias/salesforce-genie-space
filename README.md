@@ -1,6 +1,6 @@
 # Salesforce Genie Space Builder
 
-A Claude Code skill that creates a Databricks Genie Space pre-configured for Salesforce data ingested via **Lakeflow Connect**. It wires up the standard top-10 Salesforce objects, defines joins, SQL expressions, sample questions, and benchmarks so end-users can ask natural-language questions against their CRM data immediately.
+A Genie Code skill that creates a Databricks Genie Space pre-configured for Salesforce data ingested via **Lakeflow Connect**. It wires up the standard top-10 Salesforce objects, defines joins, SQL expressions, sample questions, and benchmarks so end-users can ask natural-language questions against their CRM data immediately.
 
 ## What it does
 
@@ -38,7 +38,7 @@ When a user says **"build me a salesforce genie space"**, this skill:
 ## Quick Start
 
 ```bash
-# Inside Claude Code, just say:
+# Inside Genie Code, just say:
 > build me a salesforce genie space
 
 # Or invoke the skill directly:
